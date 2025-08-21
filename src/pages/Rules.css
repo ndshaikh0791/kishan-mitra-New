@@ -1,0 +1,104 @@
+/* Animated background */
+.rules-page {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #006400, #76ff03, #004d00, #ffeb3b);
+  background-size: 400% 400%;
+  animation: bgMove 8s ease infinite;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  padding: 20px;
+}
+@keyframes bgMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 1000;
+  background: #ffeb3b;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+  color: #fff;
+}
+.hero h1 { font-size: 2.6rem; margin-bottom: 8px; }
+.hero p  { font-size: 1.1rem; opacity: 0.9; }
+
+/* 3-D Grid */
+.rules-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+.rule-card {
+  width: 260px;
+  height: 160px;
+  perspective: 1000px;
+  cursor: pointer;
+  animation: fadeInUp 0.6s both;
+  animation-delay: var(--delay);
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s cubic-bezier(0.68,-0.55,0.27,1.55);
+  padding: 20px;
+  color: #fff;
+}
+.front {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.front.green  { background: linear-gradient(135deg, #006400, #00b050); }
+.front.gold   { background: linear-gradient(135deg, #ffd700, #ffb300); }
+.front.red    { background: linear-gradient(135deg, #ff4b4b, #cc0000); }
+
+.back {
+  background: rgba(0, 0, 0, 0.85);
+  color: #ffeb3b;
+  transform: rotateY(180deg);
+  overflow-y: auto;
+}
+.back.open {
+  transform: rotateY(0deg);
+}
+
+.icon { font-size: 2.2rem; margin-bottom: 10px; }
+
+.back ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .rule-card { width: 100%; max-width: 300px; margin: auto; }
+}
