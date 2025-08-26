@@ -377,3 +377,33 @@
   transition: color 0.3s;
 }
 .accordion-panel a:hover { color: #ffeb3b; }
+
+.btn-signin {
+  background: linear-gradient(135deg, #ffeb3b, #76ff03);
+  color: #006400;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+.btn-signin:hover {
+  transform: translateY(-2px);
+}
+/* 
+.career-signin {
+  display: block;
+  width: 150px;
+  margin: 10px auto;
+  background: linear-gradient(135deg, #ffeb3b, #76ff03);
+  color: #006400;
+  text-align: center;
+  padding: 0px 0px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s;
+}
+.career-signin:hover {
+  transform: translateY(-2px);
+} */

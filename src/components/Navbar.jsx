@@ -65,7 +65,12 @@ function Navbar() {
 
             <li><Link to="/contact">Contact</Link></li>
             <li><Link to="/careers">Careers</Link></li>
+           {/* <li> <Link to="/signin" className="career-signin">
+  🔐 Sign In
+</Link></li> */}
           </ul>
+
+          
         </nav>
 
         {/* Language + Burger */}
@@ -84,6 +89,7 @@ function Navbar() {
             ))}
           </div>
          
+       
 
 
          <button
@@ -97,6 +103,7 @@ function Navbar() {
 </button>
 
 {/* Side Drawer */}
+{/* Side Drawer */}
 <div className={`side-drawer ${isOpen ? "open" : ""}`}>
   <div className="backdrop" onClick={toggleMenu}></div>
   <nav className="drawer-content">
@@ -104,15 +111,56 @@ function Navbar() {
 
     <ul>
       <li><Link to="/" onClick={toggleMenu}>🏠 Home</Link></li>
-      <li><Link to="/about" onClick={toggleMenu}>ℹ️ About</Link></li>
-      <li><Link to="/visitor" onClick={toggleMenu}>🎟️ Visitor</Link></li>
-      <li><Link to="/exhibitor" onClick={toggleMenu}>🏢 Exhibitor</Link></li>
+
+      {/* About Dropdown */}
+      <li className="accordion">
+        <button 
+          className="accordion-btn" 
+          onClick={() => setActiveDropdown(activeDropdown === "about" ? null : "about")}
+        >
+          ℹ️ About <span className={`arrow ${activeDropdown === "about" ? "up" : ""}`}>▼</span>
+        </button>
+        <div className={`accordion-panel ${activeDropdown === "about" ? "open" : ""}`}>
+          <Link to="/about/history" onClick={toggleMenu}>History</Link>
+          <Link to="/about/team" onClick={toggleMenu}>Team</Link>
+          <Link to="/about/mission" onClick={toggleMenu}>Mission</Link>
+        </div>
+      </li>
+
+      {/* Visitor Dropdown */}
+      <li className="accordion">
+        <button 
+          className="accordion-btn" 
+          onClick={() => setActiveDropdown(activeDropdown === "visitor" ? null : "visitor")}
+        >
+          🎟️ Visitor <span className={`arrow ${activeDropdown === "visitor" ? "up" : ""}`}>▼</span>
+        </button>
+        <div className={`accordion-panel ${activeDropdown === "visitor" ? "open" : ""}`}>
+          <Link to="/visitor/guide" onClick={toggleMenu}>Visitor Guide</Link>
+          <Link to="/visitor/tickets" onClick={toggleMenu}>Tickets</Link>
+        </div>
+      </li>
+
+      {/* Exhibitor Dropdown */}
+      <li className="accordion">
+        <button 
+          className="accordion-btn" 
+          onClick={() => setActiveDropdown(activeDropdown === "exhibitor" ? null : "exhibitor")}
+        >
+          🏢 Exhibitor <span className={`arrow ${activeDropdown === "exhibitor" ? "up" : ""}`}>▼</span>
+        </button>
+        <div className={`accordion-panel ${activeDropdown === "exhibitor" ? "open" : ""}`}>
+          <Link to="/exhibitor/register" onClick={toggleMenu}>Register</Link>
+          <Link to="/exhibitor/rules" onClick={toggleMenu}>Rules</Link>
+        </div>
+      </li>
+
       <li><Link to="/contact" onClick={toggleMenu}>📞 Contact</Link></li>
       <li><Link to="/careers" onClick={toggleMenu}>💼 Careers</Link></li>
     </ul>
   </nav>
-  
 </div>
+
         </div>
       </div>
 

@@ -77,9 +77,9 @@
   transform: translateX(-100%) translateY(-100%) rotate(45deg);
   transition: transform 0.6s;
 }
-.card-ani:hover .card-inner::after {
+/* .card-ani:hover .card-inner::after {
   transform: translateX(100%) translateY(100%) rotate(45deg);
-}
+} */
 
 .card-inner h3 {
   font-size: 1.8rem;
@@ -176,4 +176,87 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+/* Chatbot */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #2e7d32;
+  color: white;
+  font-size: 22px;
+  border: none;
+  border-radius: 50%;
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.chatbot-toggle:hover { transform: scale(1.1); }
+
+.chatbot-box {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  max-height: 400px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeInUp 0.3s ease;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chatbot-header {
+  background: #2e7d32;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+.msg { margin: 6px 0; padding: 8px 12px; border-radius: 8px; }
+.msg.user { background: #e0f7fa; align-self: flex-end; text-align: right; }
+.msg.bot { background: #f1f8e9; }
+
+.chatbot-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+.chatbot-input input {
+  flex: 1;
+  border: none;
+  padding: 8px;
+}
+.chatbot-input button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.btn-primary{
+   background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #fff;
+  color: #006400;
 }

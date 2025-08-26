@@ -1,4 +1,4 @@
-import react, { useState } from 'react';
+import React, { useState } from "react";
 import "./Register.css";
 import { motion } from 'framer-motion';
 import { ChevronRight, User, Phone, MapPin, Upload, Shield, Check } from 'lucide-react';
